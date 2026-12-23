@@ -1,0 +1,2347 @@
+/* =====================================================
+   HX01 INDUSTRIAL INTELLIGENCE DASHBOARD
+   VERSION 2.1
+   ===================================================== */
+
+
+/* =====================================================
+   1. FONT
+   ===================================================== */
+
+@font-face {
+
+    font-family: Inter;
+
+    src: url("assets/Inter.woff2");
+
+    font-weight: 100 900;
+
+    font-display: swap;
+
+}
+
+
+/* =====================================================
+   2. COLOUR PALETTE
+   ===================================================== */
+
+:root {
+
+    --ink: #18304b;
+
+    --muted: #536b80;
+
+    --line: #d6e3ed;
+
+    --accent: #047c91;
+
+    --accent-light: #dff4f6;
+
+    --background: #e4eff9;
+
+    --surface: #ffffffed;
+
+    --success: #16876c;
+
+    --danger: #c74b4b;
+
+    --warning: #a16a27;
+
+    --side: 244px;
+
+    --gap: 18px;
+
+    --radius: 14px;
+
+    --shadow: 0 4px 12px rgba(49, 77, 114, 0.06);
+
+}
+
+
+/* =====================================================
+   3. GLOBAL SETTINGS
+   ===================================================== */
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.45;
+
+    color: var(--ink);
+
+    background: linear-gradient(
+        122deg,
+        #e4eff9,
+        #eef5fa 60%,
+        #deeff4
+    );
+
+    background-attachment: fixed;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+h1,
+h2,
+h3,
+p {
+
+    margin: 0;
+
+}
+
+h1 {
+
+    font-size: clamp(24px, 2.2vw, 33px);
+
+    letter-spacing: -0.04em;
+
+    font-weight: 680;
+
+}
+
+h1 span {
+
+    color: #81aabb;
+
+    font-weight: 350;
+
+}
+
+h2 {
+
+    font-size: 21px;
+
+    font-weight: 650;
+
+    letter-spacing: -0.025em;
+
+}
+
+h3 {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    font-size: 17px;
+
+    letter-spacing: -0.025em;
+
+    font-weight: 640;
+
+}
+
+h3 svg {
+
+    color: var(--accent);
+
+}
+
+strong {
+
+    font-weight: 650;
+
+    overflow-wrap: anywhere;
+
+}
+
+small {
+
+    display: block;
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+    font-weight: 450;
+
+}
+
+em {
+
+    font-size: 14px;
+
+    font-style: normal;
+
+    font-weight: 450;
+
+    color: var(--muted);
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* =====================================================
+   4. BUTTONS AND INPUTS
+   ===================================================== */
+
+button,
+select,
+input {
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    color: inherit;
+
+    border: 1px solid var(--line);
+
+    padding: 9px 12px;
+
+    border-radius: 8px;
+
+    background: white;
+
+    max-width: 100%;
+
+    cursor: pointer;
+
+}
+
+button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    font-weight: 550;
+
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+
+}
+
+button:hover {
+
+    border-color: #77bac8;
+
+    background: #f0fafc;
+
+}
+
+button:disabled {
+
+    opacity: 0.5;
+
+    cursor: default;
+
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+
+    outline: 3px solid #3eb9d0;
+
+    outline-offset: 2px;
+
+}
+
+select {
+
+    appearance: none;
+
+    padding-right: 32px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M3 6L8 11L13 6' fill='none' stroke='%23385467' stroke-width='1.6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+
+    background-position: right 10px center;
+
+}
+
+select:hover {
+
+    border-color: #77bac8;
+
+    background-color: #f0fafc;
+
+}
+
+label {
+
+    display: grid;
+
+    gap: 5px;
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+}
+
+label select,
+label input {
+
+    color: var(--ink);
+
+    font-weight: 520;
+
+}
+
+
+/* =====================================================
+   5. ICONS
+   ===================================================== */
+
+.icon {
+
+    width: 20px;
+
+    height: 20px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    flex: none;
+
+}
+
+i {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 36px;
+
+    height: 36px;
+
+    border-radius: 10px;
+
+    color: var(--accent);
+
+    background: var(--accent-light);
+
+    flex-shrink: 0;
+
+}
+
+
+/* =====================================================
+   6. SIDEBAR
+   ===================================================== */
+
+aside {
+
+    position: fixed;
+
+    top: 0;
+
+    bottom: 0;
+
+    left: 0;
+
+    width: var(--side);
+
+    padding: 24px 14px;
+
+    background: linear-gradient(
+        175deg,
+        #142d46,
+        #0b1729
+    );
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    color: #c6d7e6;
+
+    z-index: 5;
+
+    transition:
+        width 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    font-size: 22px;
+
+    letter-spacing: 0.03em;
+
+    font-weight: 730;
+
+    color: white;
+
+    border-bottom: 1px solid #ffffff24;
+
+    padding: 0 5px 24px;
+
+}
+
+.brand img {
+
+    width: 83px;
+
+    height: auto;
+
+    background: white;
+
+    padding: 6px;
+
+    border-radius: 8px;
+
+}
+
+.brand small {
+
+    color: #abc1d5;
+
+    margin-top: 3px;
+
+    font-size: 13px;
+
+    letter-spacing: 0;
+
+}
+
+nav {
+
+    margin: 26px 0;
+
+}
+
+nav button {
+
+    width: 100%;
+
+    background: none;
+
+    color: inherit;
+
+    border: 0;
+
+    justify-content: flex-start;
+
+    padding: 14px 12px;
+
+    gap: 13px;
+
+    margin-bottom: 5px;
+
+    text-align: left;
+
+}
+
+nav button:hover {
+
+    background: rgba(255, 255, 255, 0.06);
+
+}
+
+nav button.on {
+
+    background: #164760;
+
+    color: white;
+
+    box-shadow: inset 3px 0 #39cfda;
+
+}
+
+nav button.on svg {
+
+    color: #68e4ed;
+
+}
+
+.university {
+
+    margin-top: auto;
+
+    font-size: 14px;
+
+    padding: 16px 7px 0;
+
+    border-top: 1px solid #ffffff24;
+
+}
+
+.university small {
+
+    color: #abc1d5;
+
+    margin-top: 6px;
+
+}
+
+#shade {
+
+    display: none;
+
+}
+
+
+/* =====================================================
+   7. MAIN APPLICATION SHELL
+   ===================================================== */
+
+.shell {
+
+    margin-left: var(--side);
+
+    transition: margin 0.2s ease;
+
+}
+
+main {
+
+    width: 100%;
+
+    max-width: 1650px;
+
+    margin: auto;
+
+    padding: 26px 3%;
+
+}
+
+
+/* =====================================================
+   8. TOP NAVIGATION
+   ===================================================== */
+
+header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 3%;
+
+    background: rgba(248, 251, 254, 0.95);
+
+    border-bottom: 1px solid var(--line);
+
+    font-size: 15px;
+
+}
+
+header button,
+.expand {
+
+    padding: 8px;
+
+}
+
+header b {
+
+    font-weight: 620;
+
+}
+
+time {
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+    padding-left: 18px;
+
+    border-left: 1px solid var(--line);
+
+}
+
+#state {
+
+    margin-left: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+}
+
+#state::before,
+.metric small::before {
+
+    content: "";
+
+    display: inline-block;
+
+    width: 7px;
+
+    height: 7px;
+
+    background: #95a9bd;
+
+    border-radius: 50%;
+
+    flex-shrink: 0;
+
+}
+
+#state.good::before,
+.metric.good small::before {
+
+    background: #16a17a;
+
+}
+
+#state.bad::before {
+
+    background: var(--danger);
+
+}
+
+
+/* =====================================================
+   9. PAGE HEADING
+   ===================================================== */
+
+.heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+
+    flex-wrap: wrap;
+
+}
+
+.sub {
+
+    margin-top: 4px;
+
+    font-size: 14px;
+
+    color: var(--muted);
+
+}
+
+#last {
+
+    display: inline-block;
+
+    margin-left: 14px;
+
+    font-size: 13px;
+
+}
+
+.section-heading {
+
+    margin: 26px 0 16px;
+
+}
+
+.section-heading p {
+
+    color: var(--muted);
+
+    margin-top: 5px;
+
+    font-size: 14px;
+
+}
+
+
+/* =====================================================
+   10. FLEX AND GRID LAYOUT
+   ===================================================== */
+
+.flex {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+}
+
+.grid {
+
+    display: grid;
+
+    gap: var(--gap);
+
+    margin-bottom: var(--gap);
+
+}
+
+.four {
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+}
+
+.three {
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+}
+
+.pair {
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+}
+
+
+/* =====================================================
+   11. GENERAL CARDS
+   ===================================================== */
+
+article,
+.tile,
+.score,
+.motor-status-card {
+
+    min-width: 0;
+
+    background: var(--surface);
+
+    border: 1px solid #d7e4ef;
+
+    border-radius: var(--radius);
+
+    padding: 20px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+/* =====================================================
+   12. OVERVIEW SENSOR CARDS
+   ===================================================== */
+
+.tile {
+
+    display: block;
+
+    position: relative;
+
+    text-align: left;
+
+    padding: 18px;
+
+    background: linear-gradient(
+        115deg,
+        white,
+        #f8fcff
+    );
+
+}
+
+.tile:hover,
+.score:hover,
+.motor-status-card:hover {
+
+    transform: translateY(-2px);
+
+    border-color: #83bfc9;
+
+    box-shadow: 0 6px 18px rgba(36, 138, 166, 0.1);
+
+}
+
+.tile .flex {
+
+    justify-content: flex-start;
+
+    gap: 9px;
+
+    font-size: 15px;
+
+}
+
+.tile .flex > .icon {
+
+    margin-left: auto;
+
+    color: #70869c;
+
+    width: 15px;
+
+}
+
+.tile:nth-child(even) i {
+
+    background: #e6effd;
+
+    color: #3c69a7;
+
+}
+
+.tile .metric {
+
+    display: block;
+
+    margin-top: 12px;
+
+}
+
+.tile strong {
+
+    font-size: clamp(26px, 2.35vw, 38px);
+
+    letter-spacing: -0.04em;
+
+}
+
+.metric small {
+
+    margin-top: 4px;
+
+    font-size: 12px;
+
+}
+
+.metric small::before {
+
+    margin-right: 6px;
+
+}
+
+.spark {
+
+    position: absolute;
+
+    bottom: 43px;
+
+    right: 6%;
+
+    width: 30%;
+
+    fill: none;
+
+    stroke: #1096a3;
+
+    stroke-width: 2.3;
+
+    stroke-linecap: round;
+
+}
+
+.tile:nth-child(even) .spark {
+
+    stroke: #527bcd;
+
+}
+
+
+/* =====================================================
+   13. PROCESS SCHEMATIC
+   ===================================================== */
+
+.plant {
+
+    background:
+
+        radial-gradient(
+            #ccdeeb 0.8px,
+            transparent 1px
+        ) 0 0 / 15px 15px,
+
+        #f6fbff;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+.diagram {
+
+    display: block;
+
+    margin: auto;
+
+    width: 100%;
+
+    max-height: 365px;
+
+}
+
+.diagram text,
+.fallback text {
+
+    font-family: Inter, Arial, sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    fill: #48657c;
+
+}
+
+.diagram .reading {
+
+    font-weight: 690;
+
+    font-size: 15px;
+
+    fill: #066d80;
+
+}
+
+.diagram g[role] {
+
+    cursor: pointer;
+
+}
+
+.diagram g[role]:hover rect {
+
+    fill: #dff6fc;
+
+    stroke: #0891b2;
+
+}
+
+.plant h3,
+.plant small {
+
+    background: #f6fbff;
+
+    width: fit-content;
+
+}
+
+
+/* =====================================================
+   14. MINIMALIST SCORECARDS - VERSION 2.1
+   ===================================================== */
+
+.score {
+
+    display: block;
+
+    width: 100%;
+
+    text-align: left;
+
+    padding: 22px;
+
+    background: linear-gradient(
+        120deg,
+        #ffffff,
+        #f8fbfe
+    );
+
+}
+
+.score-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 15px;
+
+    font-weight: 550;
+
+    color: var(--muted);
+
+}
+
+.score-heading .icon {
+
+    color: var(--accent);
+
+}
+
+.score .metric {
+
+    display: block;
+
+    margin-top: 16px;
+
+}
+
+.score strong {
+
+    font-size: clamp(28px, 2.5vw, 36px);
+
+    font-weight: 650;
+
+    letter-spacing: -0.04em;
+
+    color: var(--ink);
+
+}
+
+.score em {
+
+    font-size: 15px;
+
+    margin-left: 4px;
+
+}
+
+.score .metric small {
+
+    margin-top: 8px;
+
+    font-size: 12px;
+
+    font-weight: 450;
+
+}
+
+.score:hover {
+
+    background: #f8fdff;
+
+}
+
+
+/* =====================================================
+   15. MOTOR STATUS - VERSION 2.1
+   ===================================================== */
+
+.motor-section {
+
+    margin-bottom: 20px;
+
+}
+
+.motor-status-card {
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 24px;
+
+    text-align: left;
+
+}
+
+.motor-description {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+}
+
+.motor-description i {
+
+    width: 50px;
+
+    height: 50px;
+
+    border-radius: 12px;
+
+    background: #e1f1f5;
+
+}
+
+.motor-description .icon {
+
+    width: 26px;
+
+    height: 26px;
+
+    color: var(--accent);
+
+}
+
+.motor-description b {
+
+    font-size: 18px;
+
+    font-weight: 630;
+
+}
+
+.motor-description small {
+
+    margin-top: 5px;
+
+}
+
+.motor-status-card .metric {
+
+    text-align: right;
+
+}
+
+.motor-status-card strong {
+
+    font-size: 28px;
+
+    font-weight: 650;
+
+    color: var(--muted);
+
+}
+
+.motor-status-card .metric small {
+
+    margin-top: 5px;
+
+}
+
+.binary-on {
+
+    color: var(--success) !important;
+
+}
+
+.binary-off {
+
+    color: var(--muted) !important;
+
+}
+
+.binary-invalid {
+
+    color: var(--danger) !important;
+
+}
+
+
+/* =====================================================
+   16. DPM MEASUREMENT CARDS - VERSION 2.1
+   ===================================================== */
+
+.measurement-box {
+
+    min-width: 0;
+
+}
+
+.measurement-box h3 {
+
+    margin-bottom: 8px;
+
+}
+
+.row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    width: 100%;
+
+    border: none;
+
+    border-bottom: 1px solid #e5edf4;
+
+    border-radius: 0;
+
+    padding: 12px 0;
+
+    background: transparent;
+
+    font-size: 14px;
+
+    text-align: left;
+
+    color: var(--muted);
+
+}
+
+.row:last-child {
+
+    border-bottom: none;
+
+    padding-bottom: 4px;
+
+}
+
+.row:hover {
+
+    background: #f0f7fb;
+
+    border-color: #e5edf4;
+
+}
+
+.row-label {
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+}
+
+.row .metric {
+
+    text-align: right;
+
+    min-width: 0;
+
+}
+
+.row strong {
+
+    color: var(--ink);
+
+    font-size: 16px;
+
+}
+
+.row em {
+
+    font-size: 13px;
+
+    margin-left: 3px;
+
+}
+
+.row .metric small {
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+}
+
+.live-grid article {
+
+    padding: 20px;
+
+}
+
+.live-grid .row {
+
+    padding: 12px 0;
+
+}
+
+.live-grid .row:last-child {
+
+    border-bottom: none;
+
+    padding-bottom: 0;
+
+}
+
+.live-grid .row strong {
+
+    font-size: 20px;
+
+    font-weight: 620;
+
+    letter-spacing: -0.025em;
+
+    color: #245a72;
+
+}
+
+.live-grid .row em {
+
+    font-size: 13px;
+
+}
+
+.live-grid .measurement-box h3 {
+
+    margin-bottom: 10px;
+
+}
+
+.live-grid .measurement-box h3 .icon {
+
+    width: 19px;
+
+    height: 19px;
+
+}
+
+
+/* =====================================================
+   17. HISTORICAL ANALYTICS SHORTCUT
+   ===================================================== */
+
+.analytics-link {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-top: 20px;
+
+}
+
+.analytics-link button {
+
+    background: #e7f2f7;
+
+    border: 1px solid #c8dfe8;
+
+    color: #22677c;
+
+    padding: 11px 16px;
+
+    font-weight: 550;
+
+}
+
+.analytics-link button:hover {
+
+    background: #d9edf3;
+
+    border-color: #89b9c8;
+
+}
+
+.analytics-link .icon {
+
+    width: 18px;
+
+    height: 18px;
+
+}
+
+
+/* =====================================================
+   18. INFORMATION AND WARNING NOTES
+   ===================================================== */
+
+.note {
+
+    margin: 0 0 18px;
+
+    padding: 12px 16px;
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+    background: #f7fbff;
+
+    border-left: 3px solid #6294ba;
+
+    border-radius: 0 8px 8px 0;
+
+}
+
+.warning-note {
+
+    background: #fff4ee;
+
+    border-left-color: var(--danger);
+
+    color: #a84636;
+
+}
+
+
+/* =====================================================
+   19. HISTORICAL ANALYTICS CONTROLS
+   ===================================================== */
+
+.tools {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+}
+
+#custom {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+}
+
+#compare {
+
+    display: flex;
+
+    align-items: center;
+
+    align-self: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    font-size: 14px;
+
+}
+
+#compare label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+}
+
+input[type="checkbox"] {
+
+    accent-color: var(--accent);
+
+}
+
+#apply,
+#export {
+
+    background: var(--accent);
+
+    color: white;
+
+    border-color: var(--accent);
+
+}
+
+#apply:hover,
+#export:hover {
+
+    background: #076678;
+
+}
+
+
+/* =====================================================
+   20. CHART CONTAINER
+   ===================================================== */
+
+.plot {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+.plot.big {
+
+    position: fixed;
+
+    top: 2%;
+
+    left: 2%;
+
+    right: 2%;
+
+    bottom: 2%;
+
+    box-shadow: 0 0 0 100vmax rgba(9, 35, 62, 0.65);
+
+    z-index: 9;
+
+    background: white;
+
+    overflow: auto;
+
+}
+
+body:has(.big) {
+
+    overflow: hidden;
+
+}
+
+.expand {
+
+    background: #f7fafc;
+
+}
+
+.expand:hover {
+
+    background: #e4f4f8;
+
+}
+
+.legend {
+
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    margin: 10px 0;
+
+}
+
+.legend button {
+
+    display: block;
+
+    border: none;
+
+    padding: 3px 8px;
+
+    text-align: left;
+
+    border-left: 3px solid var(--line);
+
+    border-radius: 0;
+
+    font-size: 13px;
+
+}
+
+.legend button:disabled {
+
+    opacity: 1;
+
+    cursor: default;
+
+}
+
+.legend button:disabled:hover {
+
+    background: white;
+
+}
+
+.legend .metric {
+
+    display: inline-block;
+
+    margin-left: 6px;
+
+}
+
+.legend .metric small {
+
+    display: block;
+
+}
+
+.legend strong {
+
+    font-size: 16px;
+
+}
+
+.canvas {
+
+    min-height: 210px;
+
+    position: relative;
+
+    flex: 1;
+
+    height: 220px;
+
+}
+
+.canvas canvas,
+.fallback,
+.empty {
+
+    position: absolute;
+
+    top: 0;
+
+    bottom: 0;
+
+    left: 0;
+
+    right: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+}
+
+.fallback:empty {
+
+    pointer-events: none;
+
+}
+
+.empty {
+
+    display: grid;
+
+    place-items: center;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    background:
+
+        repeating-linear-gradient(
+            transparent 0 40px,
+            #e9f1f8 40px 41px
+        ),
+
+        #f9fcfe;
+
+}
+
+output {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    background: #153149;
+
+    color: white;
+
+    font-size: 13px;
+
+    padding: 8px;
+
+    border-radius: 6px;
+
+    pointer-events: none;
+
+}
+
+
+/* =====================================================
+   21. CHART STATISTICS
+   ===================================================== */
+
+.stats {
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+    margin-top: 10px;
+
+}
+
+.stats div {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    border-top: 1px solid var(--line);
+
+    padding: 9px 0;
+
+}
+
+.stats b {
+
+    color: var(--ink);
+
+}
+
+.stats small {
+
+    font-size: 12px;
+
+}
+
+#analysis {
+
+    margin-bottom: 18px;
+
+}
+
+
+/* =====================================================
+   22. HISTORICAL DATA TABLE
+   ===================================================== */
+
+#table {
+
+    overflow-x: auto;
+
+    margin: 16px 0;
+
+    font-size: 14px;
+
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+td,
+th {
+
+    text-align: left;
+
+    padding: 12px 10px;
+
+    border-bottom: 1px solid var(--line);
+
+}
+
+th {
+
+    color: var(--muted);
+
+    background: #f3f7fa;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+}
+
+tbody tr:hover {
+
+    background: #f4f9fc;
+
+}
+
+#num {
+
+    font-size: 14px;
+
+    color: var(--muted);
+
+}
+
+
+/* =====================================================
+   23. SYSTEM INFORMATION
+   ===================================================== */
+
+.health p,
+.health-info p {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #e5edf4;
+
+    font-size: 14px;
+
+    color: var(--muted);
+
+}
+
+.health b,
+.health-info b {
+
+    color: var(--ink);
+
+    text-align: right;
+
+}
+
+.health small {
+
+    margin-top: 15px;
+
+}
+
+.communication-card {
+
+    margin-bottom: 18px;
+
+}
+
+.communication-card p {
+
+    margin: 16px 0;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+
+}
+
+.communication-card small {
+
+    margin-top: 12px;
+
+}
+
+
+/* =====================================================
+   24. FOOTER
+   ===================================================== */
+
+footer {
+
+    text-align: center;
+
+    margin-top: 30px;
+
+    padding: 12px 0;
+
+    font-size: 13px;
+
+    color: var(--muted);
+
+}
+
+
+/* =====================================================
+   25. COLLAPSED SIDEBAR
+   ===================================================== */
+
+@media (min-width: 761px) {
+
+    .compact {
+
+        --side: 78px;
+
+    }
+
+    .compact .brand div,
+    .compact nav span,
+    .compact .university {
+
+        display: none;
+
+    }
+
+    .compact .brand img {
+
+        width: 50px;
+
+        padding: 3px;
+
+    }
+
+    .compact .brand {
+
+        padding-left: 0;
+
+    }
+
+    .compact nav button {
+
+        justify-content: center;
+
+    }
+
+}
+
+
+/* =====================================================
+   26. LAPTOP VIEW
+   ===================================================== */
+
+@media (max-width: 1220px) {
+
+    :root {
+
+        --gap: 12px;
+
+        --side: 218px;
+
+    }
+
+    article,
+    .tile {
+
+        padding: 14px;
+
+    }
+
+    nav button {
+
+        padding: 12px 8px;
+
+        gap: 9px;
+
+    }
+
+    .tile .flex {
+
+        font-size: 14px;
+
+    }
+
+    .spark {
+
+        width: 23%;
+
+    }
+
+    .brand img {
+
+        width: 70px;
+
+    }
+
+    .score {
+
+        padding: 18px;
+
+    }
+
+    .live-grid article {
+
+        padding: 16px;
+
+    }
+
+    .live-grid .row strong {
+
+        font-size: 18px;
+
+    }
+
+}
+
+
+/* =====================================================
+   27. TABLET VIEW
+   ===================================================== */
+
+@media (max-width: 1080px) {
+
+    .four {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .three,
+    .pair {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    time {
+
+        display: none;
+
+    }
+
+    .spark {
+
+        width: 32%;
+
+    }
+
+}
+
+@media (min-width: 960px) {
+
+    .live-grid.three {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+    .live-grid.pair {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* =====================================================
+   28. MOBILE VIEW
+   ===================================================== */
+
+@media (max-width: 760px) {
+
+    .shell {
+
+        margin: 0;
+
+    }
+
+    aside {
+
+        width: 248px;
+
+        transform: translateX(-100%);
+
+    }
+
+    .drawer aside {
+
+        transform: translateX(0);
+
+    }
+
+    .drawer #shade {
+
+        display: block;
+
+        position: fixed;
+
+        top: 0;
+
+        bottom: 0;
+
+        left: 0;
+
+        right: 0;
+
+        z-index: 4;
+
+        background: rgba(16, 38, 57, 0.45);
+
+        width: 100%;
+
+        border: none;
+
+        border-radius: 0;
+
+    }
+
+    header {
+
+        gap: 8px;
+
+    }
+
+    header b {
+
+        font-size: 14px;
+
+    }
+
+    #state {
+
+        font-size: 12px;
+
+    }
+
+    main {
+
+        padding: 18px 14px;
+
+    }
+
+    #last {
+
+        display: block;
+
+        margin: 4px 0;
+
+    }
+
+    #compare {
+
+        max-width: 100%;
+
+    }
+
+    .tools {
+
+        max-width: 100%;
+
+    }
+
+    label {
+
+        min-width: 0;
+
+    }
+
+    .heading {
+
+        gap: 10px;
+
+    }
+
+    .diagram {
+
+        min-height: 200px;
+
+    }
+
+    .motor-status-card {
+
+        padding: 18px;
+
+    }
+
+    .motor-description {
+
+        gap: 10px;
+
+    }
+
+    .motor-description i {
+
+        width: 40px;
+
+        height: 40px;
+
+    }
+
+    .motor-description b {
+
+        font-size: 16px;
+
+    }
+
+    .motor-status-card strong {
+
+        font-size: 23px;
+
+    }
+
+}
+
+
+/* =====================================================
+   29. SMALL MOBILE VIEW
+   ===================================================== */
+
+@media (max-width: 540px) {
+
+    .four {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .tile {
+
+        padding: 12px 16px;
+
+    }
+
+    .tile strong {
+
+        font-size: 27px;
+
+    }
+
+    .tile .metric {
+
+        margin-top: 4px;
+
+    }
+
+    .spark {
+
+        width: 26%;
+
+        bottom: 28px;
+
+    }
+
+    .tile .flex {
+
+        font-size: 16px;
+
+    }
+
+    .plant {
+
+        padding: 10px;
+
+    }
+
+    .plot.big {
+
+        top: 0;
+
+        right: 0;
+
+        bottom: 0;
+
+        left: 0;
+
+        border-radius: 0;
+
+    }
+
+    .stats div {
+
+        gap: 5px;
+
+    }
+
+    .sub {
+
+        font-size: 13px;
+
+    }
+
+    .tools {
+
+        gap: 8px;
+
+    }
+
+    h3 {
+
+        font-size: 16px;
+
+    }
+
+    .score {
+
+        padding: 16px;
+
+    }
+
+    .score strong {
+
+        font-size: 28px;
+
+    }
+
+    .motor-status-card {
+
+        flex-wrap: wrap;
+
+        gap: 14px;
+
+    }
+
+    .motor-status-card .metric {
+
+        text-align: left;
+
+    }
+
+    .live-grid .row strong {
+
+        font-size: 19px;
+
+    }
+
+    .analytics-link button {
+
+        width: 100%;
+
+    }
+
+    footer {
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* =====================================================
+   30. REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+
+        transition: none !important;
+
+        animation: none !important;
+
+    }
+
+}

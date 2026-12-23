@@ -1,0 +1,8 @@
+api/db.php
+.env
+.env.*
+*.log
+*.bak
+*.zip
+*.rar
+.vscode/
